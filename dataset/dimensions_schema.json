@@ -1,0 +1,151 @@
+{
+  "classes": {
+    "0": {
+      "raw_name": "NonMetallic_Composite_Sheet_CFRP",
+      "general_category": "Non-Metallic",
+      "nature": "Non-Ferrous",
+      "base_material": "Composite",
+      "alloy_grade": "CFRP",
+      "metallurgical_subfamily": "Carbon_Fiber_Polymer",
+      "shape_form": "Sheet",
+      "shape_macro": "Flat",
+      "magnetic": false,
+      "recycling_stream": "Pyrolysis_Chemical_Reclamation"
+    },
+    "1": {
+      "raw_name": "NonFerrous_Nickel_HeavyRingForgings_Rene41",
+      "general_category": "Metallic",
+      "nature": "Non-Ferrous",
+      "base_material": "Nickel",
+      "alloy_grade": "Rene41",
+      "metallurgical_subfamily": "Ni_Superalloy",
+      "shape_form": "HeavyRingForging",
+      "shape_macro": "Forged_3D",
+      "magnetic": false,
+      "recycling_stream": "Superalloy_Remelt"
+    },
+    "2": {
+      "raw_name": "NonFerrous_Titanium_Tube/pipe_Ti-6Al-4V (Grade 5)",
+      "general_category": "Metallic",
+      "nature": "Non-Ferrous",
+      "base_material": "Titanium",
+      "alloy_grade": "Ti-6Al-4V_Grade5",
+      "metallurgical_subfamily": "Ti_Alpha_Beta",
+      "shape_form": "Tube_Pipe",
+      "shape_macro": "Hollow_Long",
+      "magnetic": false,
+      "recycling_stream": "Titanium_Vacuum_Remelt"
+    },
+    "3": {
+      "raw_name": "NonFerrous_Aluminium_Extrusion_Aluminium6061",
+      "general_category": "Metallic",
+      "nature": "Non-Ferrous",
+      "base_material": "Aluminium",
+      "alloy_grade": "Aluminium_6061",
+      "metallurgical_subfamily": "Al_6xxx_Mg_Si",
+      "shape_form": "Extrusion",
+      "shape_macro": "Profile_Structural",
+      "magnetic": false,
+      "recycling_stream": "Aluminium_6xxx_Segregated"
+    },
+    "4": {
+      "raw_name": "Ferrous_Steel_Rod/bar_300M",
+      "general_category": "Metallic",
+      "nature": "Ferrous",
+      "base_material": "Steel",
+      "alloy_grade": "Steel_300M",
+      "metallurgical_subfamily": "Steel_HighStrength_LowAlloy",
+      "shape_form": "Rod_Bar",
+      "shape_macro": "Solid_Long",
+      "magnetic": true,
+      "recycling_stream": "Ferrous_EAF_Steelmaking"
+    },
+    "5": {
+      "raw_name": "Ferrous_Steel_Sheet_15-5PH",
+      "general_category": "Metallic",
+      "nature": "Ferrous",
+      "base_material": "Steel",
+      "alloy_grade": "Steel_15-5PH",
+      "metallurgical_subfamily": "Steel_Stainless_PrecipitationHardening",
+      "shape_form": "Sheet",
+      "shape_macro": "Flat",
+      "magnetic": true,
+      "recycling_stream": "Stainless_Specialty_Remelt"
+    },
+    "6": {
+      "raw_name": "NonFerrous_Aluminium_Sheet_Aluminium2024",
+      "general_category": "Metallic",
+      "nature": "Non-Ferrous",
+      "base_material": "Aluminium",
+      "alloy_grade": "Aluminium_2024",
+      "metallurgical_subfamily": "Al_2xxx_Cu_Rich",
+      "shape_form": "Sheet",
+      "shape_macro": "Flat",
+      "magnetic": false,
+      "recycling_stream": "Aluminium_2xxx_Segregated"
+    },
+    "7": {
+      "raw_name": "NonFerrous_Aluminium_Rod/bar_Aluminium7075",
+      "general_category": "Metallic",
+      "nature": "Non-Ferrous",
+      "base_material": "Aluminium",
+      "alloy_grade": "Aluminium_7075",
+      "metallurgical_subfamily": "Al_7xxx_Zn_Rich",
+      "shape_form": "Rod_Bar",
+      "shape_macro": "Solid_Long",
+      "magnetic": false,
+      "recycling_stream": "Aluminium_7xxx_Segregated"
+    },
+    "8": {
+      "raw_name": "NonFerrous_Aluminium_Plate_Aluminium7050",
+      "general_category": "Metallic",
+      "nature": "Non-Ferrous",
+      "base_material": "Aluminium",
+      "alloy_grade": "Aluminium_7050",
+      "metallurgical_subfamily": "Al_7xxx_Zn_Rich",
+      "shape_form": "Plate",
+      "shape_macro": "Flat",
+      "magnetic": false,
+      "recycling_stream": "Aluminium_7xxx_Segregated"
+    }
+  },
+  "dimensions": {
+    "general_category": ["Metallic", "Non-Metallic"],
+    "nature": ["Ferrous", "Non-Ferrous"],
+    "base_material": ["Aluminium", "Composite", "Nickel", "Steel", "Titanium"],
+    "shape_form": ["Extrusion", "HeavyRingForging", "Plate", "Rod_Bar", "Sheet", "Tube_Pipe"],
+    "shape_macro": ["Flat", "Forged_3D", "Hollow_Long", "Profile_Structural", "Solid_Long"],
+    "metallurgical_subfamily": [
+      "Al_2xxx_Cu_Rich",
+      "Al_6xxx_Mg_Si",
+      "Al_7xxx_Zn_Rich",
+      "Carbon_Fiber_Polymer",
+      "Ni_Superalloy",
+      "Steel_HighStrength_LowAlloy",
+      "Steel_Stainless_PrecipitationHardening",
+      "Ti_Alpha_Beta"
+    ],
+    "alloy_grade": [
+      "Aluminium_2024",
+      "Aluminium_6061",
+      "Aluminium_7050",
+      "Aluminium_7075",
+      "CFRP",
+      "Rene41",
+      "Steel_15-5PH",
+      "Steel_300M",
+      "Ti-6Al-4V_Grade5"
+    ],
+    "magnetic": [false, true],
+    "recycling_stream": [
+      "Aluminium_2xxx_Segregated",
+      "Aluminium_6xxx_Segregated",
+      "Aluminium_7xxx_Segregated",
+      "Ferrous_EAF_Steelmaking",
+      "Pyrolysis_Chemical_Reclamation",
+      "Stainless_Specialty_Remelt",
+      "Superalloy_Remelt",
+      "Titanium_Vacuum_Remelt"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "total_raw_source_samples": 261,
+  "total_cleaned_samples": 258,
+  "total_duplicates_resolved": 3,
+  "train_samples": 207,
+  "val_samples": 51,
+  "audit_details": [
+    {
+      "hash": "a6da262d3ff3d2bd0aca756cadf798cd",
+      "reason": "Identical Image Duplicate within same class",
+      "action_taken": "Identical image in train split for same class. Kept '..._7.jpg', dropped duplicate '..._14.jpg'.",
+      "kept": {
+        "split": "train",
+        "file": "Ferrous_Steel_Sheet_15-5PH_7.jpg"
+      },
+      "dropped": [
+        {
+          "split": "train",
+          "file": "Ferrous_Steel_Sheet_15-5PH_14.jpg"
+        }
+      ]
+    },
+    {
+      "hash": "dc639ef156bc9e03f0759763b25a4054",
+      "reason": "Train-Val Data Leakage",
+      "action_taken": "Removed duplicate from 'val' to prevent train-val data leakage. Kept in 'train'.",
+      "kept": {
+        "split": "train",
+        "file": "NonFerrous_Aluminium_Plate_Aluminium7050_106.jpg"
+      },
+      "dropped": [
+        {
+          "split": "val",
+          "file": "NonFerrous_Aluminium_Plate_Aluminium7050_106.jpg"
+        }
+      ]
+    },
+    {
+      "hash": "43d51b804999b4cf80285081f1a1b168",
+      "reason": "Cross-Class Duplicate Image Conflict",
+      "action_taken": "Identical image scraped into two different classes. Kept Plate 7050 (more detailed 4-part segmentation annotation), dropped Sheet 2024 duplicate.",
+      "kept": {
+        "split": "train",
+        "file": "NonFerrous_Aluminium_Plate_Aluminium7050_63.jpg"
+      },
+      "dropped": [
+        {
+          "split": "train",
+          "file": "NonFerrous_Aluminium_Sheet_Aluminium2024_26.jpg"
+        }
+      ]
+    }
+  ]
+}

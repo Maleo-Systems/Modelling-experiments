@@ -1,0 +1,16 @@
+# Deduplicated and Cleaned Aircraft Scrap Dataset
+path: .
+train: images/train
+val: images/val
+
+nc: 9
+names:
+  0: NonMetallic_Composite_Sheet_CFRP
+  1: NonFerrous_Nickel_HeavyRingForgings_Rene41
+  2: NonFerrous_Titanium_Tube/pipe_Ti-6Al-4V (Grade 5)
+  3: NonFerrous_Aluminium_Extrusion_Aluminium6061
+  4: Ferrous_Steel_Rod/bar_300M
+  5: Ferrous_Steel_Sheet_15-5PH
+  6: NonFerrous_Aluminium_Sheet_Aluminium2024
+  7: NonFerrous_Aluminium_Rod/bar_Aluminium7075
+  8: NonFerrous_Aluminium_Plate_Aluminium7050
