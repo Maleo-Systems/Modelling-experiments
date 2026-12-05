@@ -1,0 +1,16 @@
+# Dependencies for local or GPU Qwen2.5-VL LoRA fine-tuning and notebook execution
+# Note: For Intel Arc GPUs (e.g., Arc 140V), install PyTorch XPU first:
+#   python -m pip install --upgrade torch torchvision --index-url https://download.pytorch.org/whl/xpu
+-r requirements.txt
+transformers>=4.49.0
+huggingface-hub>=0.25.0,<2.0
+peft>=0.13.0
+accelerate>=1.0.0
+datasets>=3.0.0
+trl>=0.12.0
+qwen-vl-utils>=0.0.8
+matplotlib>=3.8.0
+ipykernel>=6.29.0
+jupyter>=1.0.0
+# Optional (required only for 4-bit QLoRA on NVIDIA CUDA GPUs):
+# bitsandbytes>=0.44.0

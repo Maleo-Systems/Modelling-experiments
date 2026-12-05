@@ -1,0 +1,8 @@
+# Core dataset, evaluation, and YOLO segmentation baseline dependencies
+numpy>=1.26.0
+pillow>=10.0.0
+pyyaml>=6.0
+torch>=2.2.0
+torchvision>=0.17.0
+ultralytics>=8.3.0
+pytest>=8.0.0

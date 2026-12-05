@@ -1,0 +1,30 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter & Colab artifacts
+.ipynb_checkpoints/
+
+# Training runs, weights, and adapters
+runs/
+weights/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+qwen2.5_vl_scrap_lora/
+qwen2.5_vl_scrap_final_adapter/
+
+# Generated remapped/raw datasets (keep Cleaned_Training_Data tracked)
+dataset/Training_Data_*/
+dataset/Training Data/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
