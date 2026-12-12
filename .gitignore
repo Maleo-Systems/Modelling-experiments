@@ -21,9 +21,11 @@ checkpoints/
 qwen2.5_vl_scrap_lora/
 qwen2.5_vl_scrap_final_adapter/
 
-# Generated remapped/raw datasets (keep Cleaned_Training_Data tracked)
+# Generated remapped/raw/exported datasets (keep Cleaned_Training_Data tracked)
 dataset/Training_Data_*/
 dataset/Training Data/
+dataset/Cleaned_Polygon_VLM_Data/
+**/review_log.json
 
 # OS & editor files
 .DS_Store

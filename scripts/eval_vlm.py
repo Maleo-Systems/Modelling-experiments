@@ -22,7 +22,13 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from dataset.eval_utils import evaluate_dataset_predictions, parse_vlm_json
-from dataset.vlm_loader import CleanedScrapVLMDataset, DEFAULT_MAX_PIXELS, DEFAULT_MIN_PIXELS
+from dataset.vlm_loader import (
+    CleanedScrapPolygonVLMDataset,
+    CleanedScrapVLMDataset,
+    DEFAULT_MAX_PIXELS,
+    DEFAULT_MIN_PIXELS,
+    DEFAULT_POLYGON_MAX_PIXELS,
+)
 
 DEFAULT_DATA_DIR = REPO_ROOT / "dataset" / "Cleaned_Training_Data"
 DEFAULT_SCHEMA = REPO_ROOT / "dataset" / "dimensions_schema.json"
@@ -47,6 +53,7 @@ def evaluate_saved_predictions(
     predictions_file: Path,
     dataset: CleanedScrapVLMDataset,
     iou_threshold: float = 0.5,
+    iou_mode: str = "bbox",
 ) -> dict:
     pred_map = _load_predictions_map(predictions_file)
     records = []
@@ -68,7 +75,7 @@ def evaluate_saved_predictions(
             "json_valid": is_valid,
         })
 
-    return evaluate_dataset_predictions(records, iou_threshold=iou_threshold)
+    return evaluate_dataset_predictions(records, iou_threshold=iou_threshold, iou_mode=iou_mode)
 
 
 def resolve_inference_device(torch_mod, force_4bit: bool | None = None) -> tuple[str, object, bool]:
@@ -94,6 +101,7 @@ def run_live_adapter_eval(
     base_model: str,
     max_new_tokens: int,
     iou_threshold: float,
+    iou_mode: str = "bbox",
     load_in_4bit: bool | None = None,
     save_predictions: Path | None = None,
 ) -> dict:
@@ -147,11 +155,15 @@ def run_live_adapter_eval(
     records = []
     for idx in range(len(dataset)):
         item = dataset[idx]
+        image_part = {"type": "image", "image": item["image"]}
+        if dataset.resize_to_model_space:
+            image_part["min_pixels"] = dataset.min_pixels
+            image_part["max_pixels"] = dataset.max_pixels
         messages = [
             {
                 "role": "user",
                 "content": [
-                    {"type": "image", "image": item["image"]},
+                    image_part,
                     {"type": "text", "text": item["prompt"]},
                 ],
             }
@@ -177,7 +189,7 @@ def run_live_adapter_eval(
         save_predictions.parent.mkdir(parents=True, exist_ok=True)
         save_predictions.write_text(json.dumps(raw_predictions, indent=2) + "\n", encoding="utf-8")
 
-    return evaluate_dataset_predictions(records, iou_threshold=iou_threshold)
+    return evaluate_dataset_predictions(records, iou_threshold=iou_threshold, iou_mode=iou_mode)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -190,23 +202,41 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--schema", default=str(DEFAULT_SCHEMA), help="Path to dimensions_schema.json")
     parser.add_argument("--split", default="val", choices=["train", "val"], help="Dataset split")
     parser.add_argument("--iou-eval", type=float, default=0.5, help="IoU threshold for matching")
-    parser.add_argument("--max-new-tokens", type=int, default=768, help="Max generation tokens in live mode")
+    parser.add_argument("--iou-mode", default="bbox", choices=["bbox", "polygon"], help="IoU matching geometry")
+    parser.add_argument("--include-polygons", action="store_true", help="Load polygon targets and defaults")
+    parser.add_argument("--max-new-tokens", type=int, default=2048, help="Max generation tokens in live mode")
     parser.add_argument("--load-in-4bit", action="store_true", default=None, help="Force 4-bit bitsandbytes quantization")
     parser.add_argument("--save-predictions", help="Optional path to save raw model outputs in live mode")
     parser.add_argument("--output", help="Optional JSON path to save computed metrics")
     args = parser.parse_args(argv)
 
-    dataset = CleanedScrapVLMDataset(
-        data_dir=args.data_dir,
-        schema_path=args.schema,
-        split=args.split,
-        min_pixels=DEFAULT_MIN_PIXELS,
-        max_pixels=DEFAULT_MAX_PIXELS,
-        resize_to_model_space=True,
-    )
+    use_polygons = args.include_polygons or args.iou_mode == "polygon"
+    if use_polygons:
+        dataset = CleanedScrapPolygonVLMDataset(
+            data_dir=args.data_dir,
+            schema_path=args.schema,
+            split=args.split,
+            min_pixels=DEFAULT_MIN_PIXELS,
+            max_pixels=DEFAULT_POLYGON_MAX_PIXELS,
+            resize_to_model_space=True,
+        )
+    else:
+        dataset = CleanedScrapVLMDataset(
+            data_dir=args.data_dir,
+            schema_path=args.schema,
+            split=args.split,
+            min_pixels=DEFAULT_MIN_PIXELS,
+            max_pixels=DEFAULT_MAX_PIXELS,
+            resize_to_model_space=True,
+        )
 
     if args.predictions_file:
-        metrics = evaluate_saved_predictions(Path(args.predictions_file), dataset, iou_threshold=args.iou_eval)
+        metrics = evaluate_saved_predictions(
+            Path(args.predictions_file),
+            dataset,
+            iou_threshold=args.iou_eval,
+            iou_mode=args.iou_mode,
+        )
     else:
         try:
             metrics = run_live_adapter_eval(
@@ -215,6 +245,7 @@ def main(argv: list[str] | None = None) -> int:
                 base_model=args.base_model,
                 max_new_tokens=args.max_new_tokens,
                 iou_threshold=args.iou_eval,
+                iou_mode=args.iou_mode,
                 load_in_4bit=args.load_in_4bit,
                 save_predictions=Path(args.save_predictions) if args.save_predictions else None,
             )
