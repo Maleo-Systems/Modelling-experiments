@@ -1,1 +1,3 @@
+python -m venv .venv
+puthon3 install -y reqirements.txtu
 .venv\Scripts\streamlit.exe run app\label_inspector.py
